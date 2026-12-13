@@ -1,0 +1,36 @@
+[project]
+name = "one-percent-ai-engineer"
+version = "0.1.0"
+description = "12-week AI engineering roadmap: pure Apple MLX internals, local inference/LoRA, hybrid RAG, and stateful SRE agent."
+readme = "AGENTS.md"
+requires-python = ">=3.15"
+dependencies = [
+    "mlx",
+    "mlx-lm",
+    "langgraph",
+    "pydantic-ai",
+    "mcp",
+    "qdrant-client",
+    "rank-bm25",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pre-commit",
+    "ruff",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "01-transformers-from-scratch/tests",
+]
+python_files = ["test_*.py"]
+addopts = "-ra"
