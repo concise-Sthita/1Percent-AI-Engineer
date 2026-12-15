@@ -29,6 +29,7 @@ target-version = "py315"
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
+pythonpath = ["01-transformers-from-scratch"]
 testpaths = [
     "01-transformers-from-scratch/tests",
 ]
