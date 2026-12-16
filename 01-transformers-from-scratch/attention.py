@@ -1,4 +1,4 @@
-"""Causal multi-head self-attention with RoPE in Apple MLX."""
+"""Causal multi-head self-attention with RoPE and KV cache in Apple MLX."""
 
 from __future__ import annotations
 
@@ -7,6 +7,8 @@ import math
 import mlx.core as mx
 import mlx.nn as nn
 from embeddings import apply_rope
+
+KVCache = tuple[mx.array, mx.array]
 
 
 class CausalSelfAttention(nn.Module):
@@ -32,7 +34,8 @@ class CausalSelfAttention(nn.Module):
         cos: mx.array,
         sin: mx.array,
         offset: int = 0,
-    ) -> mx.array:
+        cache: KVCache | None = None,
+    ) -> tuple[mx.array, KVCache]:
         batch_size, seq_len, _ = x.shape
 
         q = (
@@ -54,14 +57,20 @@ class CausalSelfAttention(nn.Module):
         q = apply_rope(q, cos, sin, offset=offset)
         k = apply_rope(k, cos, sin, offset=offset)
 
+        if cache is not None:
+            prev_k, prev_v = cache
+            k = mx.concatenate([prev_k, k], axis=2)
+            v = mx.concatenate([prev_v, v], axis=2)
+
+        total_k_len = k.shape[2]
         scores = (q @ k.transpose(0, 1, 3, 2)) * self.scale
 
-        # Causal mask: prevent attending to future tokens (query pos < key pos).
+        # Causal mask: query at `offset + i` cannot attend to keys at `j > offset + i`.
         q_positions = mx.arange(offset, offset + seq_len, dtype=mx.int32)[:, None]
-        k_positions = mx.arange(offset + seq_len, dtype=mx.int32)[None, :]
+        k_positions = mx.arange(total_k_len, dtype=mx.int32)[None, :]
         causal_mask = q_positions < k_positions
         scores = mx.where(causal_mask[None, None, :, :], -1e9, scores)
 
         weights = mx.softmax(scores, axis=-1)
         context = (weights @ v).transpose(0, 2, 1, 3).reshape(batch_size, seq_len, self.d_model)
-        return self.out_proj(context)
+        return self.out_proj(context), (k, v)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import mlx.core as mx
 import mlx.nn as nn
-from attention import CausalSelfAttention
+from attention import CausalSelfAttention, KVCache
 
 
 class RMSNorm(nn.Module):
@@ -50,7 +50,9 @@ class TransformerBlock(nn.Module):
         cos: mx.array,
         sin: mx.array,
         offset: int = 0,
-    ) -> mx.array:
-        x = x + self.attn(self.attn_norm(x), cos, sin, offset=offset)
+        cache: KVCache | None = None,
+    ) -> tuple[mx.array, KVCache]:
+        attn_out, next_cache = self.attn(self.attn_norm(x), cos, sin, offset=offset, cache=cache)
+        x = x + attn_out
         x = x + self.ffn(self.ffn_norm(x))
-        return x
+        return x, next_cache

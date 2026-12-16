@@ -39,8 +39,8 @@ def test_transformer_block_shape_and_causality() -> None:
         axis=1,
     )
 
-    out_base = block(x_base, cos, sin)
-    out_mutated = block(x_mutated, cos, sin)
+    out_base, _ = block(x_base, cos, sin)
+    out_mutated, _ = block(x_mutated, cos, sin)
     mx.eval(out_base, out_mutated)
 
     assert out_base.shape == (1, 8, 256)
