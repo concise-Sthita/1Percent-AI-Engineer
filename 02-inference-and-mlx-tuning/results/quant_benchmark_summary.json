@@ -1,0 +1,108 @@
+{
+  "summaries": [
+    {
+      "label": "4bit",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "load_s": 1.39,
+      "ttft_p50_ms": 392.77,
+      "ttft_p95_ms": 414.64,
+      "decode_p50_tps": 13.79,
+      "peak_max_gib": 4.5287
+    },
+    {
+      "label": "8bit",
+      "model_id": "mlx-community/Qwen3-8B-8bit",
+      "load_s": 281.87,
+      "ttft_p50_ms": 530.73,
+      "ttft_p95_ms": 544.57,
+      "decode_p50_tps": 8.04,
+      "peak_max_gib": 8.262
+    }
+  ],
+  "rows": [
+    {
+      "label": "4bit",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "prompt_id": "db_pool_exhaustion",
+      "prompt_tokens": 95,
+      "gen_tokens": 160,
+      "ttft_ms": 414.64,
+      "total_ms": 11929.73,
+      "prefill_tps": 229.6,
+      "decode_tps": 13.93,
+      "active_gib": 4.2919,
+      "peak_gib": 4.5251,
+      "output_preview": "<think> Okay, let's tackle this SRE incident log analysis. The user provided a log entry from December 23, 2026, at 04:10:02 UTC. The log sh"
+    },
+    {
+      "label": "4bit",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "prompt_id": "redis_oom_eviction",
+      "prompt_tokens": 96,
+      "gen_tokens": 160,
+      "ttft_ms": 392.77,
+      "total_ms": 12026.35,
+      "prefill_tps": 246.23,
+      "decode_tps": 13.79,
+      "active_gib": 4.2919,
+      "peak_gib": 4.5287,
+      "output_preview": "<think> Okay, let's tackle this SRE incident log analysis. The user provided a log entry from December 23, 2026, at 04:11:19 UTC. The log is"
+    },
+    {
+      "label": "4bit",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "prompt_id": "dns_timeout_cascade",
+      "prompt_tokens": 86,
+      "gen_tokens": 160,
+      "ttft_ms": 387.6,
+      "total_ms": 12237.9,
+      "prefill_tps": 222.43,
+      "decode_tps": 13.53,
+      "active_gib": 4.2919,
+      "peak_gib": 4.5074,
+      "output_preview": "<think> Okay, let's tackle this SRE incident log analysis. The user provided a log entry from December 23, 2026, at 04:12:05 UTC. The log sh"
+    },
+    {
+      "label": "8bit",
+      "model_id": "mlx-community/Qwen3-8B-8bit",
+      "prompt_id": "db_pool_exhaustion",
+      "prompt_tokens": 95,
+      "gen_tokens": 160,
+      "ttft_ms": 512.26,
+      "total_ms": 20435.67,
+      "prefill_tps": 185.76,
+      "decode_tps": 8.05,
+      "active_gib": 8.1058,
+      "peak_gib": 8.2598,
+      "output_preview": "<think> Okay, let's tackle this SRE incident log analysis. The user provided a log entry from December 23, 2026, at 04:10:02 UTC. The log is"
+    },
+    {
+      "label": "8bit",
+      "model_id": "mlx-community/Qwen3-8B-8bit",
+      "prompt_id": "redis_oom_eviction",
+      "prompt_tokens": 96,
+      "gen_tokens": 160,
+      "ttft_ms": 544.57,
+      "total_ms": 20475.15,
+      "prefill_tps": 176.6,
+      "decode_tps": 8.04,
+      "active_gib": 8.1058,
+      "peak_gib": 8.262,
+      "output_preview": "<think> Okay, let's tackle this SRE incident log analysis. The user provided a log entry from December 23, 2026, at 04:11:19 UTC. The log is"
+    },
+    {
+      "label": "8bit",
+      "model_id": "mlx-community/Qwen3-8B-8bit",
+      "prompt_id": "dns_timeout_cascade",
+      "prompt_tokens": 86,
+      "gen_tokens": 160,
+      "ttft_ms": 530.73,
+      "total_ms": 20786.12,
+      "prefill_tps": 162.34,
+      "decode_tps": 7.91,
+      "active_gib": 8.1058,
+      "peak_gib": 8.2491,
+      "output_preview": "<think> Okay, let's tackle this SRE incident log analysis. The user provided a log entry from December 23, 2026, at 04:12:05 UTC. The error "
+    }
+  ]
+}
